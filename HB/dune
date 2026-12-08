@@ -1,0 +1,19 @@
+(include_subdirs qualified)
+
+(rocq.theory
+ (name HB)
+ (package rocq-hierarchy-builder)
+ (flags :standard
+        -w -elpi.accumulate-syntax
+        -w -elpi.typecheck-syntax
+        -w -elpi.flex-clause
+        -w -deprecated
+        -w -notation-overridden)
+ (plugins rocq-elpi.elpi)
+ (theories Stdlib elpi elpi_elpi elpi.apps.locker))
+
+(rule
+ (target hb_elpi_copy.v)
+ (deps (glob_files_rec *.elpi))
+ (action
+  (with-stdout-to %{target} (echo "(* stage HB .elpi files into _build *)"))))
